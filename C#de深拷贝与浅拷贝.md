@@ -15,38 +15,38 @@
 *    Chunli chunli2 = (Chunli)chunli1.Clone();// 调用浅拷贝
 * } 
 
-深拷贝：在浅拷贝的基础上，所有引用类型的成员变量也会被复制过去，达到两者的所有变量都是复制之后的值。这需要用序列化来实现，把对象写到流中，写入的就是元对象的一个拷贝，再把它从流里都出来，就实现了深拷贝。想实现深拷贝的类和其成员变量都需要实现Serializable接口，否则无法实现序列化。
-1. [Serializable]
-1. public Class Chunli
-1. {
-1.    public string Name{set;get;}
-1.    public Rouchu Rou{set;get;}
-1.    public Chunli DeepClone(){
-1.       object obj = null;
-1.       BinaryFormatter bf = new BinaryFormatter();
-1.       MemorySteam ms;
-1.       using(ms = new MemoryStream())
-1.       {
-1.          bf.Serialize(ms,this);
-1.       }
-1.       using(MemoryStream outputMs = new MemoryStream(ms.ToArray()))
-1.       {
-1.          BinaryFormatter outputBf = new BinaryFormatter();
-1.          obj = outputBf.Deserialize(outputMs);
-1.       }
-1.       return (Chunli)obj;
-1.    }
-1. }
-1. [Serializable]
-1. public Class Rouchu
-1. {
-1.     public Zaisha zai{set;get;}
-1. }
-1. [Serializable]
-1. public Class Zaisha{}
+* 深拷贝：在浅拷贝的基础上，所有引用类型的成员变量也会被复制过去，达到两者的所有变量都是复制之后的值。这需要用序列化来实现，把对象写到流中，写入的就是元对象的一个拷贝，再把它从流里都出来，就实现了深拷贝。想实现深拷贝的类和其成员变量都需要实现Serializable接口，否则无法实现序列化。
+*  [Serializable]
+*  public Class Chunli
+*  {
+*     public string Name{set;get;}
+*     public Rouchu Rou{set;get;}
+*     public Chunli DeepClone(){
+*        object obj = null;
+*        BinaryFormatter bf = new BinaryFormatter();
+*        MemorySteam ms;
+*        using(ms = new MemoryStream())
+*        {
+*           bf.Serialize(ms,this);
+*        }
+*        using(MemoryStream outputMs = new MemoryStream(ms.ToArray()))
+*        {
+*           BinaryFormatter outputBf = new BinaryFormatter();
+*           obj = outputBf.Deserialize(outputMs);
+*        }
+*        return (Chunli)obj;
+*     }
+*  }
+*  [Serializable]
+*  public Class Rouchu
+*  {
+*      public Zaisha zai{set;get;}
+*  }
+*  [Serializable]
+*  public Class Zaisha{}
 
-1. static void Main(string[] args)
-1. {
-1.    Chunli chunli1 = new Chunli();
-1.    Chunli chunli2 = chunli1.DeepClone();
-1. }
+*  static void Main(string[] args)
+*  {
+*     Chunli chunli1 = new Chunli();
+*     Chunli chunli2 = chunli1.DeepClone();
+*  }
