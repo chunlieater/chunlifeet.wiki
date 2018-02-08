@@ -50,3 +50,17 @@
 *     Chunli chunli1 = new Chunli();
 *     Chunli chunli2 = chunli1.DeepClone();
 *  }
+
+上面的例子里  DeepClone函数也可以这么写  更简单：
+
+public Chunli DeepClone(){
+*        object obj = null;
+*        using(MemorySteam ms = new MemoryStream())
+*        {
+*           BinaryFormatter bf = new BinaryFormatter();
+*           bf.Serialize(ms,this);
+*           ms.Seek(0,SeekOrigin.Begin);
+*           obj = (Chunli)bf.Deserialize(ms);
+*        }
+*        return (Chunli)obj;
+*     }
