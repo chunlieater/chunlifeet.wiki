@@ -1,0 +1,1 @@
+* 贴图不能重复，将图片属性中的WrapMode改为Repeat。
