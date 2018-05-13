@@ -48,3 +48,6 @@
 最后结果是  “Cammylegs1chunlilegs2”  "cammylegs1"
 
 分析：根据静态变量初始化的顺序理清即可。首先调用了Chunli.legs，legs变量开始初始化，首先给它赋默认值string.empty，然后看变量列表赋值， = 右边是Cammy.legs，所以Cammy的legs变量开始初始化，同样首先给legs赋默认值string.empty，然后变量列表赋值为 = Chunli.legs，Chunli.legs已经赋值成string.empty了，属于第二次调用，所以直接返回当前值string.empty，Cammy.legs = string.empty，然后再执行cammy的静态构造函数，最后Cammy.legs = string.empty1，并返回给Chunli.legs，最后执行chunli的静态构造函数，最后Chunli.legs = Cammylegs1chunlilegs2。
+
+如果之前没有使用过静态成员变量或者方法，那么类的对象（实例）第一次被创建时，就会自动按照上面的顺序先调用静态流程，然后再进行非静态流程，
+也就是说先给静态变量赋默认值，然后赋初始化值，然后调用静态构造函数，之后给非静态变量赋默认值，再赋初值，最后调用非静态构造函数创建实例。如果该类有父类，那么在其非静态构造函数开始时进行父类的初始化，流程与该类一致，父类初始化完毕，转回子类构造函数继续执行。
