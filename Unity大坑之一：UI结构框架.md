@@ -8,3 +8,5 @@ Unity 项目的UI结构框架包括大概9个内容：
 7. UI配置管理；（用json或者mxl文件记录各个窗体的地址）
 8. 自制调试系统；（调试bug）
 9. 资源的国际化管理；（切换语言）
+PureMVC的框架：
+![](http://wx2.sinaimg.cn/large/805f74b0gy1ft1o7pe0ggj2174100jyr.jpg)
