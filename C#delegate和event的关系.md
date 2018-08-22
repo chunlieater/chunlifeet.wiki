@@ -40,7 +40,7 @@ Observer设计模式是为了定义对象间的一种一对多的依赖关系，
 *    public delegate void BoilHandler(int temperature);
 *    public delegate void MeatHandler(string name);
 *    public event BoilHandler boil;
-*    public event MeatHandler meat;
+*    public event MeatCallHandler meatCall;
 *    public Pot(Meat meat){
 *       this.meat = meat;
 *    }
@@ -49,7 +49,7 @@ Observer设计模式是为了定义对象间的一种一对多的依赖关系，
 *           meat .temperature = i;
 *           boil(meat .temperature);
 *           if(i>=95){
-*              meat(meat .name);
+*              meatCall(meat .name);
 *           }
 *        }
 *    }
