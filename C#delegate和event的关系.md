@@ -1,4 +1,4 @@
-delegate可以看作是一种特殊的类，而event是一种特殊的delegate。
+delegate可以看作是一种特殊的类，任何可以声明类的地方都可以声明委托，而event是一种特殊的delegate。
 * public delegate void GreetingDelegate(string name)
 * public class Chunli{
 *    public GreetingDelegate del;
