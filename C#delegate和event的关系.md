@@ -46,10 +46,10 @@ Observer设计模式是为了定义对象间的一种一对多的依赖关系，
 *    }
 *    public void BoilMeat(){
 *        for(i=0;i<=100;i++){
-*           chunli.temperature = i;
-*           boil.(chunli.temperature);
+*           meat .temperature = i;
+*           boil(meat .temperature);
 *           if(i>=95){
-*              MeatHandler.(chunli.name);
+*              meat(meat .name);
 *           }
 *        }
 *    }
