@@ -69,3 +69,13 @@ public class NewCom : MonoBehaviour {
 　　有兴趣的同学可以再去试试，看看有没有其他情况下AddComponent会造成上述情况。不过不管如何，我们要记住的是，LateUpdate的代码不要和Update的逻辑有着强烈的先后逻辑关系，不然有可能造成某些非必先的bug，就不太好查咯。
 
 　　这个问题，已经反馈给Unity，不懂会不会在以后的版本修复这个问题。
+
+
+
+///////////////////
+
+自己研究经验总结：  
+从自动寻路出现的bug总结unity的调用顺序有以下规律
+update    animator    lateUpdate   navMeshAgent   onGui   依次执行，寻路的目标指定函数和距离检测函数应该分别放在navMeshAgent的前后。
+所以如果把寻路的指定目标函数放在 animator中时，如果检测距离函数在lateUpdate中就会出现距离为零的情况，而如果把寻路指令目标函数放在on
+Gui中，那么就算把距离检测函数在update中也是无济于事的。
