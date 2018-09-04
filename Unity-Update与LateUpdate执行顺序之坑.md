@@ -74,8 +74,7 @@ public class NewCom : MonoBehaviour {
 
 ///////////////////
 
-自己研究经验总结：  
-从自动寻路出现的bug总结unity的调用顺序有以下规律
-update    animator    lateUpdate   navMeshAgent   onGui   依次执行，寻路的目标指定函数和距离检测函数应该分别放在navMeshAgent的前后。
-所以如果把寻路的指定目标函数放在 animator中时，如果检测距离函数在lateUpdate中就会出现距离为零的情况，而如果把寻路指令目标函数放在on
-Gui中，那么就算把距离检测函数在update中也是无济于事的。
+* 自己研究经验总结：  
+* 从自动寻路出现的bug总结unity的调用顺序有以下规律
+ update    animator    lateUpdate   navMeshAgent   onGui   依次执行，寻路的目标指定函数和距离检测函数应该分别放在navMeshAgent的前后。
+* 所以如果把寻路的指定目标函数放在 animator中时，如果检测距离函数在lateUpdate中就会出现距离为零的情况，而如果把寻路指令目标函数放在on Gui中，那么就算把距离检测函数在update中也是无济于事的。
