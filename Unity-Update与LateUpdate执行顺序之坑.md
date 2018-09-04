@@ -2,7 +2,7 @@
 
 回答这个问题之前，我们来看一张Unity的执行顺序图：
 
-
+![](https://img-blog.csdn.net/20170916215014999?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZmR5c2hsaw==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center)
 
 　　这边也明确的表明了Update一定在LateUpdate之前执行，我们可以先写些代码来测试一下：
 
